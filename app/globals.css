@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Identidade visual NG3 (mesma paleta do gbinfoapp) */
+@theme {
+  --color-blue-300: #6fc4e8;
+  --color-blue-400: #2fa9d9;
+  --color-blue-500: #0894c4;
+  --color-blue-600: #0779a6;
+  --color-blue-900: #0b2149;
+
+  /* Menu lateral / painel escuro */
+  --color-sidebar: #0d203b;
+  --color-sidebar-texto: #e1e7ef;
+  --color-sidebar-suave: #869ab6;
+  --color-sidebar-ativo: #2563eb;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background: #0d203b;
+}
+
+body {
+  font-family: var(--font-sans);
+}
