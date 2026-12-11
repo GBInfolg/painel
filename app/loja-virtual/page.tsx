@@ -48,8 +48,8 @@ const IMPLANTACAO: Plano[] = [
     rotulo: "Opção 1",
     titulo: "Imagens por conta da loja",
     descricao: "Sua equipe fotografa as peças seguindo o nosso guia de fotos. Nós organizamos e publicamos.",
-    preco: "R$ 4.900",
-    nota: "R$ 4.500 à vista no PIX ou 3x de R$ 1.633,33",
+    preco: "R$ 1.500",
+    nota: "ou 3x de R$ 500,00",
     itens: [
       { texto: "Loja completa com todos os recursos do portfólio" },
       { texto: "Identidade visual da sua marca (logo, cores, banners iniciais)" },
@@ -66,8 +66,8 @@ const IMPLANTACAO: Plano[] = [
     rotulo: "Opção 2",
     titulo: "Imagens por conta da NG3",
     descricao: "Nós fotografamos e tratamos as peças. A loja já estreia com vitrine profissional.",
-    preco: "R$ 7.900",
-    nota: "R$ 7.500 à vista no PIX ou 6x de R$ 1.316,67",
+    preco: "R$ 2.500",
+    nota: "ou 6x de R$ 416,67",
     destaque: "Mais indicado",
     itens: [
       { texto: "Tudo da Opção 1" },

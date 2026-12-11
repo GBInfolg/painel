@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { IconeMenu, MarcaNg3 } from "@/app/components/SidebarIcones";
-import DestaqueLojaVirtual from "@/app/components/DestaqueLojaVirtual";
+import CarrosselPropaganda from "@/app/components/CarrosselPropaganda";
 
 const MODULOS: Array<{ icone: string; titulo: string; texto: string }> = [
   { icone: "Vendas", titulo: "Vendas e PDV", texto: "Venda rápida, delivery, consignação e ordem de serviço local e web." },
@@ -20,8 +20,8 @@ export default function Painel() {
         <MarcaNg3 />
         {/* Duas colunas só quando a área da apresentação tem largura para isso (não a tela inteira) */}
         <div className="mt-8 grid gap-10 lg:mt-12 @5xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @5xl:items-start">
-          {/* Destaque da loja virtual: primeiro quando estreito, à direita quando largo */}
-          <DestaqueLojaVirtual className="@5xl:order-2" />
+          {/* Carrossel de propaganda: primeiro quando estreito, à direita quando largo */}
+          <CarrosselPropaganda className="@5xl:order-2" />
           <div className="min-w-0 @5xl:order-1">
             <div className="max-w-2xl">
               <h1 className="text-3xl font-semibold leading-tight tracking-tight text-white lg:text-4xl">
