@@ -64,6 +64,20 @@ const DESENHOS: Record<string, ReactNode> = {
       <path d="M16 10a4 4 0 0 1-8 0" />
     </>
   ),
+  banco: (
+    <>
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+      <path d="M3 12a9 3 0 0 0 18 0" />
+    </>
+  ),
+  alerta: (
+    <>
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+      <path d="M12 9v4" />
+      <path d="M12 17h.01" />
+    </>
+  ),
   check: <path d="M20 6 9 17l-5-5" />,
   menos: <path d="M5 12h14" />,
   seta: (

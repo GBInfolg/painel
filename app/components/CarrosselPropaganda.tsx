@@ -114,6 +114,47 @@ function VisualCotacao() {
   );
 }
 
+/** Checklist de backup do gestor (ilustração). */
+function VisualBackup() {
+  const itens: Array<{ texto: string; detalhe: string; ok: boolean }> = [
+    { texto: "Backup diário do sistema", detalhe: "Vendas, estoque, financeiro e notas", ok: true },
+    { texto: "Cópia guardada fora da loja", detalhe: "Nuvem ou HD externo em outro local", ok: true },
+    { texto: "Restauração testada", detalhe: "Conferir se a cópia abre de verdade", ok: true },
+    { texto: "Último backup conferido hoje?", detalhe: "Quem confere é o gestor", ok: false },
+  ];
+  return (
+    <div className="relative pb-9 pr-4">
+      <div className="overflow-hidden rounded-xl bg-white text-slate-700 shadow-2xl shadow-black/40 transition duration-500 group-hover:-rotate-1 group-hover:scale-[1.02]">
+        <div className="flex items-center gap-2 bg-[#0b2149] px-3 py-2 text-xs text-white">
+          <IconeLoja nome="banco" className="h-4 w-4 text-amber-300" />
+          <span className="font-bold">Checklist do gestor · Backup</span>
+        </div>
+        <ul className="divide-y divide-slate-100">
+          {itens.map((i) => (
+            <li key={i.texto} className={`flex items-center gap-3 px-3 py-2 ${i.ok ? "" : "bg-amber-50"}`}>
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                  i.ok ? "bg-emerald-100 text-emerald-700" : "bg-amber-400 text-[#06142e]"
+                }`}
+              >
+                <IconeLoja nome={i.ok ? "check" : "alerta"} className="h-3.5 w-3.5" />
+              </span>
+              <span className="min-w-0 leading-tight">
+                <span className="block text-[12px] font-bold text-slate-800">{i.texto}</span>
+                <span className="block text-[10px] text-slate-500">{i.detalhe}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <span className="absolute bottom-0 right-0 flex animate-flutuar items-center gap-1.5 rounded-xl bg-red-500 px-3 py-2 text-xs font-bold text-white shadow-xl">
+        <IconeLoja nome="alerta" className="h-3.5 w-3.5" />
+        Sem backup, sem recuperação
+      </span>
+    </div>
+  );
+}
+
 /* ---------- conteúdo ---------- */
 
 const SLIDES: Slide[] = [
@@ -155,6 +196,25 @@ const SLIDES: Slide[] = [
     fundo: "from-[#10b981] via-[#0f6b63] to-[#0b2149] border-emerald-300/40 shadow-[0_30px_80px_-20px_rgba(16,185,129,0.5)]",
     corSelo: "bg-emerald-300 text-[#06142e]",
     visual: <VisualCotacao />,
+  },
+  {
+    id: "backup",
+    tipo: "card",
+    selo: "Atenção, gestor",
+    titulo: (
+      <>
+        Backup é dever <span className="text-amber-300">do gestor</span>
+      </>
+    ),
+    texto:
+      "Os dados do seu comércio são patrimônio. Conferir o backup todo dia é responsabilidade do gestor: defeito, vírus ou roubo podem apagar anos de informação.",
+    chamadas: ["Backup todos os dias", "Cópia fora da loja", "Teste a restauração"],
+    href: linkWhatsApp("Olá! Vi o aviso de backup no painel e quero conferir se o backup da minha empresa está sendo feito corretamente."),
+    externo: true,
+    botao: "Conferir meu backup com a GBInfo",
+    fundo: "from-[#b45309] via-[#9a3412] to-[#0b2149] border-amber-300/40 shadow-[0_30px_80px_-20px_rgba(217,119,6,0.5)]",
+    corSelo: "bg-amber-300 text-[#06142e]",
+    visual: <VisualBackup />,
   },
 ];
 
