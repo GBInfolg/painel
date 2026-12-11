@@ -13,7 +13,28 @@
   --color-sidebar-texto: #e1e7ef;
   --color-sidebar-suave: #869ab6;
   --color-sidebar-ativo: #2563eb;
+
+  /* Animações da divulgação da loja virtual */
+  --animate-flutuar: flutuar 6s ease-in-out infinite;
+  --animate-brilho: brilho 4.5s ease-in-out infinite;
 }
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Faixa de luz que atravessa o card de destaque */
+@keyframes brilho {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flutuar, .animate-brilho, .animate-ping { animation: none !important; }
+}
+
+html { scroll-behavior: smooth; }
 
 @theme inline {
   --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
