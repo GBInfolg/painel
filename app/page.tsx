@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { IconeMenu, MarcaNg3 } from "@/app/components/SidebarIcones";
+import CartaoAnoNovo from "@/app/components/CartaoAnoNovo";
 import CarrosselPropaganda from "@/app/components/CarrosselPropaganda";
 
 const MODULOS: Array<{ icone: string; titulo: string; texto: string }> = [
@@ -51,17 +51,9 @@ export default function Painel() {
         </p>
       </section>
 
-      {/* Cartão de Natal: ocupa a altura inteira da tela no desktop e a largura inteira no celular */}
+      {/* Cartão de Ano Novo: ocupa a altura inteira da tela no desktop e a largura inteira no celular */}
       <section className="order-1 flex items-center justify-center p-4 sm:p-6 lg:order-2 lg:sticky lg:top-0 lg:h-screen lg:border-l lg:border-white/10">
-        <Image
-          src="/images/cartao-natal.png"
-          alt="Feliz Natal! Boas Festas e um Próspero Ano Novo. NG3 e GBInfo Automação Comercial."
-          width={1206}
-          height={1305}
-          priority
-          sizes="(min-width: 1024px) 92vh, 100vw"
-          className="h-auto w-full max-w-[640px] rounded-2xl shadow-2xl shadow-black/50 lg:max-h-[calc(100vh-3rem)] lg:w-auto lg:max-w-[40vw]"
-        />
+        <CartaoAnoNovo className="w-full max-w-[640px] lg:w-[min(40vw,calc((100vh-3rem)*1206/1305))] lg:max-w-none" />
       </section>
     </main>
   );

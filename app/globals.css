@@ -17,6 +17,30 @@
   /* Animações da divulgação da loja virtual */
   --animate-flutuar: flutuar 6s ease-in-out infinite;
   --animate-brilho: brilho 4.5s ease-in-out infinite;
+
+  /* Cartão de Ano Novo */
+  --animate-explosao: explosao 3.4s ease-out infinite both;
+  --animate-cintilar: cintilar 3s ease-in-out infinite;
+  --animate-brilho-texto: brilho-texto 5s linear infinite;
+}
+
+/* Fogos: a explosão abre do centro e some */
+@keyframes explosao {
+  0% { transform: scale(0.1); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: scale(1); opacity: 1; }
+  70%, 100% { transform: scale(1.15); opacity: 0; }
+}
+
+@keyframes cintilar {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 0.35; }
+}
+
+/* Reflexo que passa pelo "2027" */
+@keyframes brilho-texto {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
 }
 
 @keyframes flutuar {
@@ -37,7 +61,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-flutuar, .animate-brilho, .animate-ping { animation: none !important; }
+  .animate-flutuar, .animate-brilho, .animate-ping, .animate-cintilar, .animate-brilho-texto { animation: none !important; }
+  .animate-explosao { animation: none !important; transform: scale(1); opacity: 0.85; }
 }
 
 html { scroll-behavior: smooth; }
